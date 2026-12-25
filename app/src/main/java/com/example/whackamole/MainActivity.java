@@ -19,16 +19,17 @@ public class MainActivity extends AppCompatActivity {
     }
 
     /**
-     * "Play Game" button click handler (see activity_main.xml).
+     * "Play Game" button click handler (see activity_main.xml). Android's onClick
+     * attribute requires the View parameter even though it is not used here.
      */
-    public void onClickPlay() {
+    public void onClickPlay(View view) {
         startActivity(new Intent(this, GameActivity.class));
     }
 
     /**
      * "Leaderboard" button click handler (see activity_main.xml).
      */
-    public void onClickLeaderboard() {
+    public void onClickLeaderboard(View view) {
         startActivity(new Intent(this, LeaderboardActivity.class));
     }
 }
