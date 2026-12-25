@@ -22,7 +22,10 @@ import java.util.Random;
 public class GameLogic {
 
     /** How long a mole stays visible, in milliseconds. */
-    private static final long MOLE_DISPLAY_TIME = 750;
+    private static final long MOLE_DISPLAY_TIME = 700;
+
+    /** Pause between two moles, in milliseconds. */
+    private static final long MOLE_GAP_TIME = 250;
 
     /** Total length of a game, in milliseconds (30 seconds). */
     private static final long GAME_DURATION = 30000;
@@ -43,6 +46,7 @@ public class GameLogic {
     private int timeRemaining;
     private int currentMoleIndex;
     private boolean isGameRunning;
+    private boolean isMoleUp;
 
     /**
      * @param context   the activity that owns the game, used to launch PlayerActivity
@@ -127,14 +131,18 @@ public class GameLogic {
                     return;
                 }
 
-                hideMole();
-                showMole(nextMoleIndex());
-
-                // Schedule the next mole, and keep the loop alive while the game runs.
-                moleHandler.postDelayed(this, MOLE_DISPLAY_TIME);
+                if (isMoleUp) {
+                    // The mole has been visible long enough: it escapes back into its hole
+                    // and the player gets a short break before the next one appears.
+                    hideMole();
+                    moleHandler.postDelayed(this, MOLE_GAP_TIME);
+                } else {
+                    showMole(nextMoleIndex());
+                    moleHandler.postDelayed(this, MOLE_DISPLAY_TIME);
+                }
             }
         };
-        moleHandler.postDelayed(moleRunnable, MOLE_DISPLAY_TIME);
+        moleHandler.postDelayed(moleRunnable, MOLE_GAP_TIME);
     }
 
     /**
@@ -163,6 +171,7 @@ public class GameLogic {
         }
         moles.get(index).setVisible(true);
         currentMoleIndex = index;
+        isMoleUp = true;
     }
 
     /**
@@ -173,6 +182,7 @@ public class GameLogic {
             moles.get(currentMoleIndex).setVisible(false);
         }
         currentMoleIndex = -1;
+        isMoleUp = false;
     }
 
     /**
