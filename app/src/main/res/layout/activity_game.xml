@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    GameActivity layout - see Appendix A (GameActivity) in the assignment specification.
+    The header (banner + timer/score row) has weight 1 and each of the three rows of
+    mole holes has weight 1, so the grid always fills 3/4 of the screen.
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/white"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <ImageView
+            android:id="@+id/iv_game_banner"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="3"
+            android:contentDescription="@string/app_name"
+            android:paddingTop="20dp"
+            android:scaleType="centerInside"
+            android:src="@drawable/img_wakamole_text" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/tv_timer_text"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:text="@string/timer_label"
+                android:textAppearance="?attr/textAppearanceTitleLarge" />
+
+            <TextView
+                android:id="@+id/tv_score_text"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:text="@string/score_label"
+                android:textAppearance="?attr/textAppearanceTitleLarge" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Row 1: mole holes 1 to 3 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="horizontal">
+
+        <ImageView
+            android:id="@+id/iv_without_mole_01"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:contentDescription="@string/app_name"
+            android:padding="2dp"
+            android:scaleType="centerInside"
+            android:src="@drawable/img_without_mole" />
+
+        <ImageView
+            android:id="@+id/iv_without_mole_02"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:contentDescription="@string/app_name"
+            android:padding="2dp"
+            android:scaleType="centerInside"
+            android:src="@drawable/img_without_mole" />
+
+        <ImageView
+            android:id="@+id/iv_without_mole_03"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:contentDescription="@string/app_name"
+            android:padding="2dp"
+            android:scaleType="centerInside"
+            android:src="@drawable/img_without_mole" />
+    </LinearLayout>
+
+    <!-- Row 2: mole holes 4 to 6 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="horizontal">
+
+        <ImageView
+            android:id="@+id/iv_without_mole_04"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:contentDescription="@string/app_name"
+            android:padding="2dp"
+            android:scaleType="centerInside"
+            android:src="@drawable/img_without_mole" />
+
+        <ImageView
+            android:id="@+id/iv_without_mole_05"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:contentDescription="@string/app_name"
+            android:padding="2dp"
+            android:scaleType="centerInside"
+            android:src="@drawable/img_without_mole" />
+
+        <ImageView
+            android:id="@+id/iv_without_mole_06"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:contentDescription="@string/app_name"
+            android:padding="2dp"
+            android:scaleType="centerInside"
+            android:src="@drawable/img_without_mole" />
+    </LinearLayout>
+
+    <!-- Row 3: mole holes 7 to 9 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="horizontal">
+
+        <ImageView
+            android:id="@+id/iv_without_mole_07"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:contentDescription="@string/app_name"
+            android:padding="2dp"
+            android:scaleType="centerInside"
+            android:src="@drawable/img_without_mole" />
+
+        <ImageView
+            android:id="@+id/iv_without_mole_08"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:contentDescription="@string/app_name"
+            android:padding="2dp"
+            android:scaleType="centerInside"
+            android:src="@drawable/img_without_mole" />
+
+        <ImageView
+            android:id="@+id/iv_without_mole_09"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:contentDescription="@string/app_name"
+            android:padding="2dp"
+            android:scaleType="centerInside"
+            android:src="@drawable/img_without_mole" />
+    </LinearLayout>
+
+</LinearLayout>
