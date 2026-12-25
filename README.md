@@ -88,13 +88,22 @@ app/src/main/res/layout/
 | `Leaderboard` (singleton) | `leaderboardInstance`, `leaderboard`, `MAX_LEADERBOARD_SIZE`, `getInstance`, `updateLeaderboard`, `getLeaderboard` |
 | `PlayerActivity - leaderboardInstance : Leaderboard` | obtained from `Leaderboard.getInstance()` |
 
-Two deliberate, documented differences from the diagram:
+Two deliberate, documented differences from the class diagram:
 
 * `Leaderboard()` is **private** (the diagram shows it public) so that the singleton can
   only be reached through `getInstance()`; both activities then share one list.
 * `GameLogic` also has a few private helpers (`nextMoleIndex`, `onMoleTapped`, `endGame`)
   and an `isMoleUp` flag used by the mole loop. They are private, so the public API of the
   class still matches the diagram.
+
+Other small, purely visual adjustments (the widget tree, ids and weights are otherwise as
+drawn):
+
+* `activity_player.xml`: the name/heading container uses `android:layout_weight="2"`
+  instead of `1`; at weight `1` on a 1080x2400 screen the "Avatar Colour" heading was
+  clipped by the next container.
+* `activity_leaderboard.xml`: each result row has `android:minHeight="42dp"` so the
+  `match_parent` avatar is drawn as a square, as in the reference screenshot.
 
 ## Design notes
 
