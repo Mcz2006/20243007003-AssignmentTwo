@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <!--
         Material 3 theme with no action bar: the screenshots only show the purple
         colour (#6750A4) used by the status bar and by the purple buttons/radios.
@@ -9,5 +9,12 @@
         <item name="android:statusBarColor">@color/purple</item>
         <item name="android:windowLightStatusBar">false</item>
         <item name="android:windowBackground">@color/white</item>
+        <item name="android:navigationBarColor">@color/white</item>
+        <item name="android:windowLightNavigationBar" tools:targetApi="27">true</item>
+        <!--
+            Android 15 forces edge-to-edge layouts; the game screen uses weights over the
+            full height, so opt out to keep the nine holes clear of the navigation bar.
+        -->
+        <item name="android:windowOptOutEdgeToEdgeEnforcement" tools:targetApi="35">true</item>
     </style>
 </resources>
